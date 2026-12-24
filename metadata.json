@@ -1,0 +1,6 @@
+{
+  "name": "Second Brain",
+  "description": "Proactive Second-Brain & Memory Assistant with smart note and URL capture, bidirectional related links, and cited RAG chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
