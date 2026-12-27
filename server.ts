@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
@@ -645,14 +646,18 @@ async function startServer() {
     }
   });
 
-  const isProduction =
-    process.env.NODE_ENV === "production" || Boolean(process.env.K_SERVICE);
+  const distPath = path.resolve(__dirname, "dist");
+  const distIndexPath = path.join(distPath, "index.html");
+  const hasBuiltDist = fs.existsSync(distIndexPath);
+  const useStaticDist =
+    hasBuiltDist &&
+    (process.env.NODE_ENV === "production" ||
+      (process.env.NODE_ENV !== "development" && Boolean(process.env.K_SERVICE)));
 
-  if (isProduction) {
-    const distPath = path.resolve(__dirname, "dist");
+  if (useStaticDist) {
     app.use(express.static(distPath));
     app.get("*", (_req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+      res.sendFile(distIndexPath);
     });
   } else {
     const { createServer: createViteServer } = await import("vite");
